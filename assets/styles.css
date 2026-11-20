@@ -148,3 +148,10 @@
   .arc-sub{font-size:18px}.arc-list{padding-left:20px}
 }
 .arc-note .reflection a{text-decoration:underline;text-decoration-color:#cd975f;text-underline-offset:5px}.arc-note .reflection a:hover{color:var(--accent)}
+
+/* Xiaomi case note: comparison table with wrapping text cells. */
+.xm-table{max-width:100%;overflow-x:auto;margin:24px 0;border:1px solid var(--line);background:var(--white)}
+.xm-table table{min-width:620px;width:100%;border-collapse:collapse;font-size:14px;line-height:1.8;text-align:left}
+.xm-table caption{text-align:left;padding:14px 18px;color:var(--muted);font-size:12px}
+.xm-table th,.xm-table td{padding:12px 16px;border-top:1px solid var(--line);vertical-align:top;text-align:left}
+.xm-table thead{background:#f2ebdf}.xm-table th{font-weight:500;white-space:nowrap}

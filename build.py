@@ -45,6 +45,7 @@ save('index.html',page('學期學習紀錄','''
 save('notes.html',page('每週筆記',f'''
 <header class="page-intro"><div class="eyebrow">01 / CLASS NOTES</div><h1>每週筆記</h1><p>把課堂中的提問、嘗試與發現，<br>整理成可以回看的學習紀錄。</p></header>
 <section aria-label="課堂筆記列表">
+<a class="note-row" href="notes/xiaomi.html"><div class="note-date">2026-11-13</div><div><h2>小米的職業生涯：留下、離開，還是回去談？</h2><p>從 A、B、C 三家公司的制度，看小米為什麼被困在現在的位置，並思考除了加薪、加人手以外，還有沒有別的路。</p><div class="tags"><span>職涯決策</span><span>組織制度</span><span>承諾升級</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/archetypes.html"><div class="note-date">2026-11-06</div><div><h2>系統基模（四）～（九）</h2><p>目標侵蝕、惡性競爭、富者愈富、共同的悲劇、飲鴆止渴，到投資與成長不足：用趨勢圖看懂六種反覆出現的結構。</p><div class="tags"><span>系統思考</span><span>系統基模</span><span>增強環路</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/people-express.html"><div class="note-date">2026-10-16</div><div><h2>人民航空：成長、擴張與獲利</h2><p>從解除管制與服務能力，走進40季經營練習：擴張、修正，再找回獲利。</p><div class="tags"><span>系統思考</span><span>經營模擬</span><span>成長限制</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/swot.html"><div class="note-date">{SWOT_DATE}</div><div><h2>SWOT：從方案到策略選擇</h2><p>先有方案，再進行評估。從內外部條件、未來路徑與產業位置，整理決策的依據。</p><div class="tags"><span>SWOT 分析</span><span>策略選擇</span><span>產業價值鏈</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
@@ -195,4 +196,6 @@ from people_express_note import render_note
 save('notes/people-express.html', page('人民航空：成長、擴張與獲利', render_note(ROOT), 'notes', 1, '10/16 課堂筆記與人民航空40季模擬：策略組合、擴張轉折、最終成果與學習反思。'))
 from archetypes_note import render_note as render_archetypes
 save('notes/archetypes.html', page('系統基模（四）～（九）', render_archetypes(COURSE), 'notes', 1, '11/6 課堂筆記：系統基模四到九的特性、例子、對策與趨勢圖。'))
-print('Built 10 static pages and classroom data. No external build dependencies.')
+from xiaomi_note import render_note as render_xiaomi
+save('notes/xiaomi.html', page('小米的職業生涯', render_xiaomi(COURSE), 'notes', 1, '11/13 課堂個案筆記：小米的職涯抉擇、B 公司的指標錯位、承諾升級，以及三家公司的制度改進。'))
+print('Built 11 static pages and classroom data. No external build dependencies.')
