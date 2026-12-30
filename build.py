@@ -46,6 +46,7 @@ save('notes.html',page('每週筆記',f'''
 <header class="page-intro"><div class="eyebrow">01 / CLASS NOTES</div><h1>每週筆記</h1><p>把課堂中的提問、嘗試與發現，<br>整理成可以回看的學習紀錄。</p></header>
 <section aria-label="課堂筆記列表">
 <a class="note-row" href="notes/ateam.html"><div class="note-date">2026-12-11</div><div><h2>A-Team：巨大與美利達的競合</h2><p>面對低價競爭，兩個最大的對手選擇一起升級。從產業外移、豐田式生產到紅皇后效應，看合作怎麼守住台灣自行車業。</p><div class="tags"><span>國際化策略</span><span>產業升級</span><span>競合關係</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="note-row" href="notes/bander.html"><div class="note-date">2026-11-27</div><div><h2>班德墊子公司：想多賣床墊，該改廣告還是改現場？</h2><p>舒適牌有 88% 的人知道，購買前就偏好它的卻只有 7%。從市場調查資料，看廣告、賣場與店員怎麼影響購買。</p><div class="tags"><span>推廣組合</span><span>消費者行為</span><span>市場調查</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/insurance.html"><div class="note-date">2026-11-20</div><div><h2>幸福保險公司：認真工作，為什麼績效最差？</h2><p>最早到的凱蒂，總是拿到別人放棄的難案。從配額制度與工作特性模型，看績效差是人的問題，還是工作設計的問題。</p><div class="tags"><span>工作設計</span><span>績效指標</span><span>員工激勵</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/xiaomi.html"><div class="note-date">2026-11-13</div><div><h2>小米的職業生涯：留下、離開，還是回去談？</h2><p>從 A、B、C 三家公司的制度，看小米為什麼被困在現在的位置，並思考除了加薪、加人手以外，還有沒有別的路。</p><div class="tags"><span>職涯決策</span><span>組織制度</span><span>承諾升級</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/archetypes.html"><div class="note-date">2026-11-06</div><div><h2>系統基模（四）～（九）</h2><p>目標侵蝕、惡性競爭、富者愈富、共同的悲劇、飲鴆止渴，到投資與成長不足：用趨勢圖看懂六種反覆出現的結構。</p><div class="tags"><span>系統思考</span><span>系統基模</span><span>增強環路</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
@@ -204,4 +205,6 @@ from ateam_note import render_note as render_ateam
 save('notes/ateam.html', page('A-Team：巨大與美利達的競合', render_ateam(COURSE), 'notes', 1, '12/11 課堂個案筆記：國際化策略、產業外移與根留台灣、A-Team 的運作、紅皇后效應與成果。'))
 from insurance_note import render_note as render_insurance
 save('notes/insurance.html', page('幸福保險公司：認真工作，為什麼績效最差？', render_insurance(COURSE), 'notes', 1, '11/20 課堂個案筆記：難案的後進先出、配額制度的盲點、工作特性模型，以及制度改進。'))
-print('Built 13 static pages and classroom data. No external build dependencies.')
+from bander_note import render_note as render_bander
+save('notes/bander.html', page('班德墊子公司：想多賣床墊，該改廣告還是改現場？', render_bander(COURSE), 'notes', 1, '11/27 課堂個案筆記：推廣組合、市場調查資料判讀、品牌偏好與變心，以及賣場現場的調整。'))
+print('Built 14 static pages and classroom data. No external build dependencies.')
