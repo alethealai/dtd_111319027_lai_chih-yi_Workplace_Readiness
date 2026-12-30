@@ -17,6 +17,7 @@
 - `notes/swot.html`：10/2 SWOT 與策略選擇筆記，含響應式四格圖、方案路徑及紡織產業流程
 - `notes/people-express.html`：10/16 人民航空課堂筆記與經營成果，含作業回答、趨勢圖與 CSV 下載
 - `notes/ateam.html`：12/11 個案「A-Team」筆記，含國際化策略、GCA／LSA 與出口成果比較表；內容由 `ateam_note.py` 產生
+- `notes/three-cases.html`：12/04 個案「建築先鋒、門戶開放政策、雙子星大樓」筆記，含告狀前後比較表與領導權變模型；內容由 `threecases_note.py` 產生
 - `notes/bander.html`：11/27 個案「班德墊子公司」筆記，含調查資料整理、推廣組合與現場改進；內容由 `bander_note.py` 產生
 - `notes/insurance.html`：11/20 個案「幸福保險公司」筆記，含配額試算、工作特性模型與制度改進；內容由 `insurance_note.py` 產生
 - `notes/xiaomi.html`：11/13 個案「小米的職業生涯」筆記，含三條路比較表與制度改進
