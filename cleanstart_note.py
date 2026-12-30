@@ -85,13 +85,14 @@ def render_note(course_url):
         ('第 24 季', '42／15', '1,043', '2.97x', '$5.08M'),
       ])}
       <p>第 18 季上市，最終估值 $228.6M，我持股 39.5%，約值 $90.4M。</p>
+      <figure class="class-photo"><img src="../assets/cleanstart/simulator-result-q24.jpg" width="1036" height="1062" loading="lazy" alt="CleanStart 模擬器第 24 季結果：估值 228.6M、持股 39.5%、累計淨利 57,383,604"><figcaption>緩速擴張跑完 24 季的模擬器畫面。</figcaption></figure>
       <div class="lesson-block"><h3>怎麼了？</h3><p>前兩季虧損，第 3 季轉盈。知名度第 5 季就到 95% 上限，之後的成長主要來自品質、市場擴大和交貨能力。</p></div>
       <div class="lesson-block"><h3>怎麼辦？</h3><p>業務停在 15 人，資源轉向工程師。需求超過產能時，用漲價和增聘來平衡，欠單最多只有 10 套。</p></div>
       <div class="lesson-block"><h3>還有嗎？</h3><p>有，現金幾乎沒用到。四輪共募 $24.25M，最後手上卻有 $81.8M。種子輪可以當作保險，但 A 輪之後公司已經開始賺錢，後面的募資主要是為了取得上市資格，代價是持股從 90.9% 降到 39.5%。</p></div>
     </section>
 
     <section id="expansion" class="article-section">
-      <h2>如果把錢拿去擴產呢？</h2>
+      <h2>問 AI：如果把錢拿去擴產呢？</h2>
       <p>既然現金用不完，我想知道拿到 A、B 輪之後全力擴產會不會更好。前 6 季維持不變，第 7 季起每季都招滿 8 位工程師，同樣由 AI 操作。</p>
       {table('表 04／第 24 季的三種結果', ['比較項目', '緩速擴張', '擴產，價格相同', '擴產＋降價'], [
         ('工程師', '42 人', '136 人', '136 人'),

@@ -23,7 +23,7 @@ data = [
 
 def page(title, content, active='home', depth=0, description='職場即戰力課程的學習紀錄、每週筆記與學期成果。'):
     prefix = '../' * depth
-    links = [('home','index.html','首頁'),('notes','notes.html','每週筆記'),('project','project.html','期末專題'),('exercise','exercise.html','彈性週作業')]
+    links = [('home','index.html','首頁'),('notes','notes.html','每週筆記'),('exercise','exercise.html','彈性週作業')]
     nav = ''.join(f'<a href="{prefix}{path}"'+(' aria-current="page"' if key==active else '')+f'>{label}</a>' for key,path,label in links)
     return f'''<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf7f0"><meta name="description" content="{html.escape(description)}"><title>{title}｜職場即戰力</title><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{prefix}assets/styles.css"><script defer src="{prefix}assets/site.js"></script></head>
@@ -38,13 +38,13 @@ def save(path, text):
 save('index.html',page('學期學習紀錄','''
 <section class="home-hero" aria-labelledby="home-title"><div><div class="eyebrow">115-1 · 學期學習紀錄</div><h1 id="home-title">從課堂體驗，<br>到職場思考。</h1><p class="lead">記錄每一次決策、觀察與成長。</p><dl class="profile"><div><dt>學生</dt><dd>數位三甲　111319027　賴芷翊</dd></div><div><dt>授課教師</dt><dd>張朝清 教授</dd></div></dl></div><div class="term-note"><strong>學習・思考</strong>從實作中理解，<br>在反思中累積。</div></section>
 <section aria-label="學習成果目錄"><p class="section-label">CONTENTS / 學習目錄</p><div class="entry-list">
-<a class="entry" href="notes.html"><span class="entry-no">01</span><div><h2>每週筆記</h2><p>課堂重點、操作紀錄與學習反思</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="entry" href="project.html"><span class="entry-no">02</span><div><h2>期末專題</h2><p>從問題出發，整理分析與研究成果</p></div><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="entry" href="exercise.html"><span class="entry-no">03</span><div><h2>彈性週作業</h2><p>自主學習與 WFH-Q&A 作業紀錄</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+<div class="entry entry-multi"><span class="entry-no">01</span><div><h2>電腦模擬實驗</h2><p>三次經營模擬的結果，以及問 AI 怎麼改善決策</p><ul class="entry-links"><li><a href="notes/beer-game.html#results"><strong>啤酒遊戲</strong><span>13 週工廠訂貨紀錄</span></a></li><li><a href="notes/people-express.html#results"><strong>人民航空</strong><span>40 季，累計淨利 $1,989.06M</span></a></li><li><a href="notes/cleanstart.html#simulation"><strong>CleanStart</strong><span>24 季，第 18 季上市</span></a></li></ul></div></div>
+<a class="entry" href="notes.html"><span class="entry-no">02</span><div><h2>每週筆記</h2><p>11 篇課堂筆記與個案研討：課堂重點、操作紀錄與學習反思</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="entry" href="exercise.html"><span class="entry-no">03</span><div><h2>彈性週作業</h2><p>WFH-Q&amp;A：每天都打勾，為什麼最後還是病倒了？</p></div><span class="arrow" aria-hidden="true">↗</span></a>
 </div></section>'''))
 
 save('notes.html',page('每週筆記',f'''
-<header class="page-intro"><div class="eyebrow">01 / CLASS NOTES</div><h1>每週筆記</h1><p>把課堂中的提問、嘗試與發現，<br>整理成可以回看的學習紀錄。</p></header>
+<header class="page-intro"><div class="eyebrow">02 / CLASS NOTES</div><h1>每週筆記</h1><p>把課堂中的提問、嘗試與發現，<br>整理成可以回看的學習紀錄。</p></header>
 <section aria-label="課堂筆記列表">
 <a class="note-row" href="notes/ateam.html"><div class="note-date">2026-12-11</div><div><h2>A-Team：巨大與美利達的競合</h2><p>面對低價競爭，兩個最大的對手選擇一起升級。從產業外移、豐田式生產到紅皇后效應，看合作怎麼守住台灣自行車業。</p><div class="tags"><span>國際化策略</span><span>產業升級</span><span>競合關係</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/three-cases.html"><div class="note-date">2026-12-04</div><div><h2>三個短個案：建築先鋒、門戶開放、雙子星大樓</h2><p>突然的外派、被架空的組長、分開蓋的兩棟大樓。從權力關係與領導權變模型，看決定之前要先弄清楚什麼。</p><div class="tags"><span>職場權力</span><span>領導權變</span><span>自製與外包</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
@@ -57,7 +57,7 @@ save('notes.html',page('每週筆記',f'''
 <a class="note-row" href="notes/swot.html"><div class="note-date">{SWOT_DATE}</div><div><h2>SWOT：從方案到策略選擇</h2><p>先有方案，再進行評估。從內外部條件、未來路徑與產業位置，整理決策的依據。</p><div class="tags"><span>SWOT 分析</span><span>策略選擇</span><span>產業價值鏈</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/pine-inn.html"><div class="note-date">{pine_inn_date_label}</div><div><h2>松林客棧：營運管理與決策</h2><p>從顧客需求與營運資料，思考餐廳應如何找出問題並制定策略。</p><div class="tags"><span>經營管理</span><span>顧客需求</span><span>數據決策</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/beer-game.html"><div class="note-date">{beer_game_date_label}</div><div><h2>啤酒遊戲：供需與訂貨決策</h2><p>從 13 週的模擬紀錄，觀察需求、訂貨與庫存之間的關係。</p><div class="tags"><span>供應鏈</span><span>庫存管理</span><span>長鞭效應</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
-</section><p class="list-end">其餘課堂筆記將隨課程進度陸續整理。</p>''','notes'))
+</section>''','notes'))
 
 def chart(series, minimum, maximum, title):
     w,h=680,280
@@ -195,7 +195,6 @@ swot_article=f'''
 </div>'''
 save('notes/swot.html',page('SWOT：從方案到策略選擇',swot_article,'notes',1,'10/2 課堂筆記：以 SWOT 四格、未來方案路徑與紡織產業流程，整理策略評估、環境適配與複習心得。'))
 
-save('project.html',page('期末專題','''<header class="page-intro empty-page"><div class="eyebrow">02 / FINAL PROJECT</div><h1>期末專題</h1><p>從一個值得探究的問題出發，<br>把課堂所學轉化為有依據的分析。</p></header><section class="empty-body"><span class="status-label">準備中</span><h2>研究題目，持續醞釀中。</h2><p>題目與作業細節確認後，將在這裡整理研究動機、分析過程、結論與簡報。</p><div class="outline" aria-label="預計整理架構"><div class="outline-item"><span>01</span><div><h3>問題與動機</h3><p>研究什麼，以及為什麼值得研究。</p></div></div><div class="outline-item"><span>02</span><div><h3>資料與分析</h3><p>整理資料來源，運用課堂概念進行分析。</p></div></div><div class="outline-item"><span>03</span><div><h3>結論與成果</h3><p>提出發現、建議與研究限制，彙整報告簡報。</p></div></div></div></section>''','project'))
 from exercise_note import render_exercise
 save('exercise.html',page('彈性週作業',render_exercise(COURSE),'exercise',0,'彈性週 WFH-Q&A 作業：以自己的生活經驗說明系統基模九「投資與成長不足」。'))
 save('404.html',page('找不到頁面','''<header class="page-intro"><div class="eyebrow">404</div><h1>這一頁尚未收錄。</h1><p>連結可能已變更，請回到首頁繼續閱讀。</p></header><a class="back-link" href="index.html">← 返回首頁</a>'''))
@@ -216,4 +215,4 @@ from bander_note import render_note as render_bander
 save('notes/bander.html', page('班德墊子公司：想多賣床墊，該改廣告還是改現場？', render_bander(COURSE), 'notes', 1, '11/27 課堂個案筆記：推廣組合、市場調查資料判讀、品牌偏好與變心，以及賣場現場的調整。'))
 from cleanstart_note import render_note as render_cleanstart
 save('notes/cleanstart.html', page('魚與熊掌之爭：研發和行銷，該先投哪一個？', render_cleanstart(COURSE), 'notes', 1, '10/30 課堂個案與 CleanStart 模擬筆記：研發與行銷的資源分配、系統基模、專家評論，以及擴產的效益對照。'))
-print('Built 15 static pages and classroom data. No external build dependencies.')
+print('Built 14 static pages and classroom data. No external build dependencies.')

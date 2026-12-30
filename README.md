@@ -26,7 +26,6 @@
 - `archetypes_note.py`：系統基模筆記內容產生器，由 `build.py` 呼叫
 - `ai_review.py`：啤酒遊戲與人民航空的「問 AI：怎麼改善決策？」段落
 - `people_express_note.py`：人民航空內容產生器，由 `build.py` 呼叫；成果讀取 `assets/people-express/` 內封存報表
-- `project.html`：期末專題
 - `exercise.html`：彈性週 WFH-Q&A 作業（基模九「投資與成長不足」的生活經驗）；內容由 `exercise_note.py` 產生
 - `assets/styles.css`：字體、配色及手機版樣式
 - `assets/site.js`：手機選單與圖表切換
