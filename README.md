@@ -16,6 +16,7 @@
 - `notes/pine-inn.html`：松林客棧個案筆記
 - `notes/swot.html`：10/2 SWOT 與策略選擇筆記，含響應式四格圖、方案路徑及紡織產業流程
 - `notes/people-express.html`：10/16 人民航空課堂筆記與經營成果，含作業回答、趨勢圖與 CSV 下載
+- `notes/cleanstart.html`：10/30 個案「魚與熊掌之爭」與 CleanStart 24 季模擬筆記，含擴產對照表與可展開的課堂白板照片；內容由 `cleanstart_note.py` 產生
 - `notes/ateam.html`：12/11 個案「A-Team」筆記，含國際化策略、GCA／LSA 與出口成果比較表；內容由 `ateam_note.py` 產生
 - `notes/three-cases.html`：12/04 個案「建築先鋒、門戶開放政策、雙子星大樓」筆記，含告狀前後比較表與領導權變模型；內容由 `threecases_note.py` 產生
 - `notes/bander.html`：11/27 個案「班德墊子公司」筆記，含調查資料整理、推廣組合與現場改進；內容由 `bander_note.py` 產生

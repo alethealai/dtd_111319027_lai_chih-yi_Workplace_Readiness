@@ -51,6 +51,7 @@ save('notes.html',page('每週筆記',f'''
 <a class="note-row" href="notes/insurance.html"><div class="note-date">2026-11-20</div><div><h2>幸福保險公司：認真工作，為什麼績效最差？</h2><p>最早到的凱蒂，總是拿到別人放棄的難案。從配額制度與工作特性模型，看績效差是人的問題，還是工作設計的問題。</p><div class="tags"><span>工作設計</span><span>績效指標</span><span>員工激勵</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/xiaomi.html"><div class="note-date">2026-11-13</div><div><h2>小米的職業生涯：留下、離開，還是回去談？</h2><p>從 A、B、C 三家公司的制度，看小米為什麼被困在現在的位置，並思考除了加薪、加人手以外，還有沒有別的路。</p><div class="tags"><span>職涯決策</span><span>組織制度</span><span>承諾升級</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/archetypes.html"><div class="note-date">2026-11-06</div><div><h2>系統基模（四）～（九）</h2><p>目標侵蝕、惡性競爭、富者愈富、共同的悲劇、飲鴆止渴，到投資與成長不足：用趨勢圖看懂六種反覆出現的結構。</p><div class="tags"><span>系統思考</span><span>系統基模</span><span>增強環路</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="note-row" href="notes/cleanstart.html"><div class="note-date">2026-10-30</div><div><h2>魚與熊掌之爭：研發和行銷，該先投哪一個？</h2><p>銷售創新高，獲利卻被行銷費用吃掉一半。從威士忌酒廠的個案到 24 季的經營模擬，看資源該投在哪裡。</p><div class="tags"><span>資源分配</span><span>系統基模</span><span>經營模擬</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/people-express.html"><div class="note-date">2026-10-16</div><div><h2>人民航空：成長、擴張與獲利</h2><p>從解除管制與服務能力，走進40季經營練習：擴張、修正，再找回獲利。</p><div class="tags"><span>系統思考</span><span>經營模擬</span><span>成長限制</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/swot.html"><div class="note-date">{SWOT_DATE}</div><div><h2>SWOT：從方案到策略選擇</h2><p>先有方案，再進行評估。從內外部條件、未來路徑與產業位置，整理決策的依據。</p><div class="tags"><span>SWOT 分析</span><span>策略選擇</span><span>產業價值鏈</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="note-row" href="notes/pine-inn.html"><div class="note-date">{pine_inn_date_label}</div><div><h2>松林客棧：營運管理與決策</h2><p>從顧客需求與營運資料，思考餐廳應如何找出問題並制定策略。</p><div class="tags"><span>經營管理</span><span>顧客需求</span><span>數據決策</span></div></div><span class="arrow" aria-hidden="true">↗</span></a>
@@ -210,4 +211,6 @@ from threecases_note import render_note as render_threecases
 save('notes/three-cases.html', page('三個短個案：建築先鋒、門戶開放、雙子星大樓', render_threecases(COURSE), 'notes', 1, '12/04 課堂個案筆記：突然任命的應對、越級溝通與領導權變模型，以及雙子星大樓的自製與外包。'))
 from bander_note import render_note as render_bander
 save('notes/bander.html', page('班德墊子公司：想多賣床墊，該改廣告還是改現場？', render_bander(COURSE), 'notes', 1, '11/27 課堂個案筆記：推廣組合、市場調查資料判讀、品牌偏好與變心，以及賣場現場的調整。'))
-print('Built 14 static pages and classroom data. No external build dependencies.')
+from cleanstart_note import render_note as render_cleanstart
+save('notes/cleanstart.html', page('魚與熊掌之爭：研發和行銷，該先投哪一個？', render_cleanstart(COURSE), 'notes', 1, '10/30 課堂個案與 CleanStart 模擬筆記：研發與行銷的資源分配、系統基模、專家評論，以及擴產的效益對照。'))
+print('Built 15 static pages and classroom data. No external build dependencies.')
