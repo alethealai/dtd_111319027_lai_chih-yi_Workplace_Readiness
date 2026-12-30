@@ -2,6 +2,8 @@
 import csv
 from html import escape
 
+from ai_review import AI_TOC, people_express
+
 
 def render_note(root):
     with (root / 'assets/people-express/local-fixed.csv').open(encoding='utf-8-sig') as f:
@@ -20,7 +22,7 @@ def render_note(root):
     return '''
 <nav class="breadcrumbs" aria-label="麵包屑"><a href="../notes.html">每週筆記</a><span aria-hidden="true">/</span><span>人民航空</span></nav>
 <header class="article-head"><p class="article-meta">2026-10-16 · 課堂筆記</p><h1>人民航空</h1><p class="article-subtitle">成長、擴張與獲利</p><div class="tags"><span>系統思考</span><span>人力培訓</span><span>經營模擬</span></div><p class="article-intro">我原本想靠增加飛機賺更多錢，卻發現規模變大，淨利也可能下降。這次練習讓我學會把需求、人力與交付延遲一起放進決策。</p></header>
-<div class="article-layout"><nav class="article-toc" aria-label="本篇目錄"><p class="section-label">IN THIS NOTE</p><a href="#class">課堂筆記</a><a href="#questions">作業問題</a><a href="#strategy">我的策略</a><a href="#results">經營成果</a><a href="#reflection">我的反思</a><a href="#sources">版本與報表</a></nav><article class="article-content">
+<div class="article-layout"><nav class="article-toc" aria-label="本篇目錄"><p class="section-label">IN THIS NOTE</p><a href="#class">課堂筆記</a><a href="#questions">作業問題</a><a href="#strategy">我的策略</a><a href="#results">經營成果</a>'''+AI_TOC+'''<a href="#reflection">我的反思</a><a href="#sources">版本與報表</a></nav><article class="article-content">
 <section id="class" class="article-section"><h2>課堂筆記：成長為什麼有上限？</h2>
 <dl class="concepts"><div><dt>01　解除管制與市場進入</dt><dd>老師說明 Deregulation 就是民營化，從公營轉為民營，民間業者可以進入原本受限的市場。課堂舉了第四台與報禁、報紙、銀行和電信服務的例子，討論開放之後帶來的工作與市場機會。老師也提到，現在的無人機也是一個很有潛力的市場。開放讓機會變多，但不是每家業者都能因此獲利。</dd></div><div><dt>02　低價背後的商業模式</dt><dd>老師用白板拆解低價航空的商業模式：不供應餐點、不托運行李，讓飛機更輕、更省油，費用降低後才能壓低票價，低價本身就是吸引力。另外我也從來沒想過的是機場的停靠費都可以省，雖然可以東減西減些服務，但也得保有相應的成本結構撐住，不只是把售價壓低。由此可以看出原來很多服務費是可以省的，但不是一味追逐減少成本。</dd></div><div><dt>03　口碑帶動成長，服務能力限制成長</dt><dd>服務品質變好，會帶來口碑和新客；銷售和現金增加後，可以支持航線與機隊擴張。不過旅客變多，服務的工作量也跟著變多。如果培訓和人力跟不上，品質就會下降，反過來傷害口碑。我把它記成兩股同時存在的力量。</dd></div><div><dt>04　投資有時間延遲</dt><dd>飛機和航線很容易被當成成長的重點，但人員招募和訓練耗時費力。老師從「成長上限」講到「成長與投資不足」：成長曲線到後來變平，是因為人力（HR）沒有跟上。本來應該把重點放在人才，卻反而一直擴充航線和飛機，簡直是捨本逐末。所有經營策略如果都是等到瓶頸才開始招攬新人才，這樣亡羊補牢的急救可能已經來不及。</dd></div></dl>
 <div class="pe-loop"><p><strong>促進成長：</strong>服務品質 → 口碑 → 客源與收入 → 投資擴張</p><p><strong>限制成長：</strong>客源增加 → 工作負荷增加 → 若服務能力跟不上，品質與口碑下降</p></div>
@@ -37,6 +39,7 @@ def render_note(root):
 <div class="lesson-block"><h3>1988–1989：穩住規模，重新累積獲利</h3><p>機隊維持51架，員工人數大致穩定。隨市場需求與聲譽改善，載客率逐漸回到92%。1989 Q3把票價從 $0.095調到 $0.100後，淨利從前季 $76.74M降至 $76.16M，所以我調回原價。這是不同季度的比較，不能將全部差異歸因於票價。</p></div>
 <div class="lesson-block"><h3>1990–1991 Q1：恢復少量購機</h3><p>末期機隊從51架增加到53架，載客率維持92%，最終季度淨利達 $80.12M。負債在最後四季每季增加 $5M，依照每架飛機的融資設定，我推測這段期間每季都訂購1架，期末可能還有2架在途。模擬接近結束，這段擴張的長期效果還沒有足夠時間觀察。</p></div></section>
 <section id="results" class="article-section"><h2>經營成果</h2><p>模擬從1981 Q1起始，到1991 Q1結束，共40次推進、41筆狀態。修正版所有季度淨利皆為正，最終累計淨利為 <strong>$1,989.06M</strong>（約19.89億美元，含初始季度）。現金與累計淨利不同，購機現金支出與融資會影響兩者。</p>'''+summary+chart+'''<p>這是一次成功維持獲利的經營，但還不是最佳策略的證明。1987 Q1每架飛機季度淨利約 $1.69M，期末約 $1.51M；公司規模擴大了，單位效率卻未回到當時水準。市場與競爭環境也隨時間改變，不能只用一個比值判定成敗。</p><details class="swot-supplement"><summary>查看完整41筆季度成果</summary>'''+full+'''</details></section>
+'''+people_express()+'''
 <section id="reflection" class="article-section"><h2>我的反思</h2><div class="reflection"><p>我一開始的目標很直接，就是想把公司做大、賺更多錢。看到載客率一直維持92%、淨利逐季增加，就覺得可以繼續買飛機。直到機隊變大、載客率卻開始下降，我才真正理解：增加供給不代表市場會自動產生同樣多的需求。</p><p>人力也是一樣。我原本只看每季招募的人數，後來才把離職人數算進去，也發現新人需要培訓，不能把總人數直接當成成熟的服務能力。這呼應課堂的成長限制與投資不足：如果只投資看得見的飛機，忽略需要時間累積的人才與口碑，成長就會遇到瓶頸。</p><p>最讓我意外的是，暫停買飛機後，淨利反而逐步恢復。休養生息不是停止經營，而是讓原本的設備和人力發揮效益。未來若再試一次，我想更早注意每架飛機的獲利，並分別測試行銷支出與更細的票價變化，而不是只追求機隊數量。</p></div></section>
 <section id="sources" class="article-section"><h2>版本、資料與下載</h2><p>主要分析使用本機修正版：修正票價、行銷比例的輸入換算，以及相關預設值／零值處理；保留經營模型的需求與成本規則。92%的載客率上限、兩季交機與一季培訓都是本次模擬的設定，不能直接當作真實航空公司的標準。</p>
 <ul class="sources"><li><a href="../assets/people-express/local-fixed.csv" download>下載完整修正版報表（CSV，41筆）</a></li><li><a href="../assets/people-express/original.csv" download>下載原版 Burr 預設紀錄（CSV，9筆；票價與行銷輸入錯誤）</a></li><li><a href="https://irradiated-banjo-bc0.notion.site/Simulator-3fac98d8903b80cfb9ece2d2c634e21d" target="_blank" rel="noopener noreferrer">老師的Simulator作業說明 ↗</a></li><li><a href="https://changchaoching.github.io/Simulate-People-Express-GAS/" target="_blank" rel="noopener noreferrer">人民航空模擬器原站 ↗</a></li><li>10/16課堂白板照片 IMG_0055、IMG_0060、IMG_0061；10/17及10/21操作截圖、決策對話與匯出報表。</li></ul><p class="source-note">原版與本機修正版的輸入結果不同，兩份紀錄不是相同條件下的對照實驗；比較預設策略時只使用本機修正版的結果。</p></section><a class="back-link" href="../notes.html">← 返回每週筆記</a></article></div>'''
